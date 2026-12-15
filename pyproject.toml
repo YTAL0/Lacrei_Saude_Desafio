@@ -1,0 +1,26 @@
+[project]
+name = "lacrei-saude-appointments-api"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "YTAL0",email = "ytalo122@hotmail.com"}
+]
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "django (>=5.1,<6.0)",
+    "djangorestframework (>=3.18.3,<4.0.0)",
+    "psycopg[binary] (>=3.3.10,<4.0.0)",
+    "django-cors-headers (>=4.9.0,<5.0.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.7,<0.18.0)",
+    "coverage (>=7.18.0,<8.0.0)"
+]

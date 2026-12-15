@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.env
+!.env.example
+.coverage
+coverage.xml
+htmlcov/
+.ruff_cache/
+*.sqlite3
+.vscode/
+.idea/
