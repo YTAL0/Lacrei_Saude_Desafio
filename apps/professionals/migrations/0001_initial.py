@@ -4,28 +4,40 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='HealthcareProfessional',
+            name="HealthcareProfessional",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('social_name', models.CharField(max_length=150, verbose_name='Nome social')),
-                ('profession', models.CharField(max_length=120, verbose_name='Profissão')),
-                ('address', models.CharField(max_length=255, verbose_name='Endereço')),
-                ('contact', models.CharField(max_length=120, verbose_name='Contato')),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "social_name",
+                    models.CharField(max_length=150, verbose_name="Nome social"),
+                ),
+                (
+                    "profession",
+                    models.CharField(max_length=120, verbose_name="Profissão"),
+                ),
+                ("address", models.CharField(max_length=255, verbose_name="Endereço")),
+                ("contact", models.CharField(max_length=120, verbose_name="Contato")),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
             ],
             options={
-                'verbose_name': 'Pessoa profissional da saúde',
-                'verbose_name_plural': 'Pessoas profissionais da saúde',
-                'ordering': ['-created_at'],
+                "verbose_name": "Pessoa profissional da saúde",
+                "verbose_name_plural": "Pessoas profissionais da saúde",
+                "ordering": ["-created_at"],
             },
         ),
     ]

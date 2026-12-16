@@ -5,28 +5,55 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
-        ('professionals', '0001_initial'),
+        ("professionals", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Appointment',
+            name="Appointment",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('scheduled_at', models.DateTimeField(verbose_name='Data da consulta')),
-                ('status', models.CharField(choices=[('scheduled', 'Agendada'), ('completed', 'Concluída'), ('cancelled', 'Cancelada')], default='scheduled', max_length=20, verbose_name='Status')),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('professional', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='appointments', to='professionals.healthcareprofessional', verbose_name='Pessoa profissional')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("scheduled_at", models.DateTimeField(verbose_name="Data da consulta")),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("scheduled", "Agendada"),
+                            ("completed", "Concluída"),
+                            ("cancelled", "Cancelada"),
+                        ],
+                        default="scheduled",
+                        max_length=20,
+                        verbose_name="Status",
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "professional",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name="appointments",
+                        to="professionals.healthcareprofessional",
+                        verbose_name="Pessoa profissional",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Consulta',
-                'verbose_name_plural': 'Consultas',
-                'ordering': ['scheduled_at'],
+                "verbose_name": "Consulta",
+                "verbose_name_plural": "Consultas",
+                "ordering": ["scheduled_at"],
             },
         ),
     ]

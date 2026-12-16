@@ -2,6 +2,7 @@ from django.db import models
 
 from apps.professionals.models import HealthcareProfessional
 
+
 class Appointment(models.Model):
     class Status(models.TextChoices):
         SCHEDULED = "scheduled", "Agendada"
@@ -29,5 +30,6 @@ class Appointment(models.Model):
         verbose_name = "Consulta"
         verbose_name_plural = "Consultas"
 
-    def __str__(self) -> str:
-        return f"Consulta #{self.pk} - {self.professional.social_name} em {self.scheduled_at:%Y-%m-%d %H:%M}"
+def __str__(self) -> str:
+        formatted_date = f"{self.scheduled_at:%Y-%m-%d %H:%M}"
+        return f"Consulta #{self.pk} - {self.professional.social_name} em {formatted_date}"

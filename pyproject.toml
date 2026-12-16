@@ -1,9 +1,9 @@
 [project]
 name = "lacrei-saude-appointments-api"
 version = "0.1.0"
-description = ""
+description = "API RESTful de Gerenciamento de Consultas Médicas - Lacrei Saúde"
 authors = [
-    {name = "YTAL0",email = "ytalo122@hotmail.com"}
+    {name = "YTAL0", email = "ytalo122@hotmail.com"}
 ]
 requires-python = ">=3.13,<3.15"
 dependencies = [
@@ -24,3 +24,19 @@ dev = [
     "ruff (>=0.17.7,<0.18.0)",
     "coverage (>=7.18.0,<8.0.0)"
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+exclude = [
+    ".venv",
+    "__pycache__",
+    "migrations",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
