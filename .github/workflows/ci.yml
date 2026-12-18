@@ -1,0 +1,48 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SECRET_KEY: ci-secret-key-placeholder
+      DJANGO_DEBUG: "False"
+      API_AUTH_KEY: ci-api-key-placeholder
+      USE_SQLITE_FOR_TESTS: "True"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Poetry
+        run: pip install --no-cache-dir poetry
+
+      - name: Install dependencies
+        run: poetry install --no-root
+
+      - name: Lint with Ruff
+        run: poetry run ruff check .
+
+      - name: Run tests with coverage
+        run: |
+          poetry run coverage erase
+          poetry run coverage run -a --source=apps manage.py test apps.professionals --verbosity=2
+          poetry run coverage run -a --source=apps manage.py test apps.appointments --verbosity=2
+          poetry run coverage report -m --fail-under=70
+
+  docker-build:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t lacrei-saude-appointments-api:ci .
